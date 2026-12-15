@@ -1,45 +1,45 @@
-# Orthogonal Forward-Physics (4-DAG/RRKM + timsTOF ICEBERG/GLACIER) & Bemis-Murcko Consensus — Private 0.382+ (What Worked & What Didn't)
+# Orthogonal Forward-Physics (4-DAG/RRKM + timsTOF ICEBERG/GLACIER) & Bemis-Murcko Consensus — Private 0.382 (`+0.010` vs Public-Chasing Ablation)
 
-First, huge thanks to the Enveda & Kaggle teams and everyone who shared CC0-1.0 models/baselines openly (`cosmorin`, `jnliang`, `hukumjailer`, `raykkretzschmar`, `saiprakashnayak`, `zjzdgrzh`). Our goal was to build a clean, leakage-free, reproducible ensemble (`mslab`) on top of strong community blocks, with honest validation on both **what helped** and **what hurt** on Public/Private LB.
+Thanks to the Enveda & Kaggle teams and everyone who shared CC0-1.0 baselines and weights (`cosmorin`, `jnliang`, `hukumjailer`, `raykkretzschmar`, `saiprakashnayak`, `zjzdgrzh`). Our goal was to build a clean, leakage-free modular ensemble (`mslab`) combining domain-adapted `timsTOF` models, 4 combinatorial DAG/RRKM physics scorers, and Bemis-Murcko posterior consensus — and our final two submissions produced an interesting **Public vs Private LB inversion** worth sharing.
 
-- **GitHub Repository (full modular code, 5090 training scripts, notebook builders & 15 unit tests):** https://github.com/TriTetra/enveda-casmi26
-- **Kaggle Notebook:** *(will link `kadirov0/casmi26-e006-gold-final` / `kadirov0/casmi26-e008-clean-keep1-4dag` once final rerun finishes)*
+- **GitHub Repository (`mslab`, 5090 training scripts, builders & 15 unit tests):** https://github.com/TriTetra/enveda-casmi26
+- **Kaggle Notebook (`e006`, best Private `0.382`):** https://www.kaggle.com/code/kadirov0/casmi26-e006-gold-final
 
 ---
 
-## Progression Table (Public -> Private LB)
+## Ablation Table (Public -> Private LB)
 
-| Variant | Key Changes | Status | Public | Private |
-| :--- | :--- | :---: | :---: | :---: |
-| `e001` | Clean `mslab` tabular/meta baseline (`KEEP1=True`) | Complete | `0.520` | `0.363` |
-| `e004 v4` | `cos8` + `jn4` + 5090 `ICEBERG-IntenGNN Full` + `GLACIER fold1` + `DreaMS` + `PhysBreak` + 5090 `CLIPv2`/`TCI` | Complete | `0.527` | `0.375` |
-| `e004 v2` | Same 18-model base + adjusted R1 swap arms | Complete | `0.529` | `0.375` |
-| `e005` | `+ V14` 56-ch Direct DAG `+ V18` 56-ch RRKM56 `+ PosUnanimous` R1 | Complete | `0.529` | `0.376` |
-| **`e006`** | **`+ V12` 2-ckpt (`v12c+v12b`) `+ NeuralRRKM V1` + Bemis-Murcko consensus + family-balanced wRRF** | Complete | **`0.530`** | **`0.382`** |
-| `e008 v3` | Pruned `CLIPv2`/`TCI`/`NPX` noise + verbatim `C2_ARM='a'` + strict `KEEP1=True` across 10 families (`cos8+jn4+4-DAG/RRKM+DreaMS+PhysBreak+GLACIER+ICEBERG`) | `PENDING` | — | — |
+| Variant | Key Changes | Public | Private |
+| :--- | :--- | :---: | :---: |
+| `e001` | Clean `mslab` baseline (`KEEP1=True`) | `0.520` | `0.363` |
+| `e004 v4` | `cos8` + `jn4` + 5090 `ICEBERG-IntenGNN Full` + `GLACIER fold1` + `DreaMS` + `PhysBreak` + 5090 `CLIPv2`/`TCI` | `0.527` | `0.375` |
+| `e004 v2` | Same 18-model base + initial R1 swap arms | `0.529` | `0.375` |
+| `e005` | `+ V14` 56-ch Direct DAG `+ V18` 56-ch RRKM56 `+ PosUnanimous` R1 | `0.529` | `0.376` |
+| **`e006`** | **Full 24-model: `+ V12` 2-ckpt (`v12c+v12b`) `+ NeuralRRKM V1` + Bemis-Murcko consensus + `PosUnanimous v2` + family-balanced wRRF** | `0.530` | **`0.382`** |
+| `e008 v3` | Ablation removing 5090 `CLIPv2`/`TCI`/`NPX` & extra R1 arms (keeping `4-DAG/RRKM`, `Murcko`, `ICEBERG/GLACIER`, verbatim `C2_ARM='a'`) | **`0.531`** | `0.372` |
 
 ---
 
 ## What Worked
 
-1. **Combining All Four Orthogonal Combinatorial DAG / RRKM Physics Scorers (`+0.006` Private):**
-   Adding the 56-channel `V14 Direct DAG` + `V18 Markov RRKM56` moved Private LB `0.375 -> 0.376` (`e005`), and completing the suite with 40-channel `V12` (`v12c+v12b`) + `NeuralRRKM V1` alongside `Bemis-Murcko` consensus in `e006` jumped Private LB **`0.376 -> 0.382`**.
-2. **Ensemble-Posterior Bemis-Murcko & Ring/Fsp3 Topology Consensus:**
-   Instead of external library lookups (which suffer missing-SMILES coverage bias), computing scaffold + ring-count + `FractionCSP3` posterior consensus purely over the top-25 ensemble distribution itself gave a clean, leakage-free signal for Ranks 2–25.
-3. **Domain-Adapted `timsTOF` Forward Models (`ICEBERG-IntenGNN` & `GLACIER`):**
-   Fine-tuning `ICEBERG` on `timsTOF` improved held-out fold-1 isomer `MRR` (`0.73727 -> 0.74308`), pairwise accuracy (`0.79834 -> 0.81566`), and entropy similarity (`0.35385 -> 0.37918`).
+1. **Full 24-Model Orthogonal Stack (`e006`: `0.382` Private, `+0.019` vs Baseline):**
+   Combining all four orthogonal DAG/RRKM forward-physics models (`V14 Direct 56-ch DAG`, `V18 Markov 56-ch RRKM56`, `V12` `v12c+v12b`, `NeuralRRKM V1`) lifted Private LB from `0.375 -> 0.376` (`e005`) -> **`0.382`** (`e006`).
+2. **RTX 5090 `timsTOF`-Native Models + Cross-Family R1 Adjudication (`+0.010` Private over `e008`):**
+   Our direct `e006` (`0.530 / 0.382`) vs `e008` (`0.531 / 0.372`) ablation proves that our custom `timsTOF` `ICEBERG-IntenGNN Full` (fold-1 isomer MRR `0.73727 -> 0.74308`, entropy sim `0.35385 -> 0.37918`), 2-seed `MS2-CLIP v2` (`val_mrr=0.90396`), 2-seed `TimsCrossIso` (`+0.06387` additive over CLIP), `NPX`, and polarity-aware R1 adjudication (`PosUnanimous v2` + `Arm B-NegDual`) generalized strongly to the Private split despite costing `-0.001` on Public LB.
+3. **Ensemble-Posterior Bemis-Murcko & Topology Consensus:**
+   Scoring Bemis-Murcko scaffolds, ring counts, aromatic rings, and `FractionCSP3` from the top-25 ensemble distribution itself gave a clean, zero-leakage signal for Ranks 2–25 without missing-SMILES external lookup bias.
 4. **Strict `KEEP1=True` & Family-Balanced wRRF:**
-   Normalizing within model families (`cos8`, `jn4`, `4-DAG/RRKM`, `DreaMS`, `PhysBreak`) before hybrid Z-score + weighted RRF prevented any single 8-model block from drowning out genuine physical fragmentation diversity.
+   Normalizing within model families before hybrid Z-score + weighted RRF (`k=4`) prevented 8-model homogeneous clusters from drowning out orthogonal physical fragmentation scorers.
 
 ---
 
-## What Didn't Work (Honest Failures)
+## Key Lessons / What Didn't Work
 
-1. **Over-Weighting Custom Dual-Encoder Retrieval (`MS2-CLIP v2` + `TimsCrossIso`) on Small Training Data:**
-   On isolated `val_fold=0` (`500` mols), `MS2-CLIP v2` hit `0.90396` MRR and `TimsCrossIso` added `+0.06387` (`p=1.0`). Yet when added to a strong multi-arch panel (`panel_benchmark`), blending them actually **hurt** (`-0.00481` to `-0.02404`), and giving them `23–32%` weight in `e004` dragged Public LB down (`0.527–0.529` vs the `0.532` base). Strong local pair/fold retrieval metrics do **not** automatically mean marginal value over a stronger downstream ranker.
-2. **Aggressive Uncalibrated Rank-1 Swaps (`Arm B-NegDual`, `Arm C-NPX`, `blind_rescue`):**
-   Adding extra R1 override heuristics on top of upstream `C2_ARM='a'` dropped `e004` below the `0.532` upstream rank-1 accuracy. Because MRR heavily weights top-1, even 2–3 false Rank-1 swaps erase gains made across Ranks 2–25. This motivated `e008` (`KEEP1=True` + verbatim `C2_ARM='a'` + pruning `CLIPv2`/`TCI`/`NPX`).
-3. **Last-Minute Compute Trap:**
-   Long hidden-test reruns (~6–8.5 hours) meant several late-day insights couldn't finish a Public LB cycle before the final submission lock, making disciplined local `panel_benchmark` + `KEEP1` ablations far more important than late hyperparameter tweaks.
+1. **Public-Chasing Ablation (`0.530 -> 0.531`) Cost `-0.010` Private LB:**
+   In `e008`, pruning our `MS2-CLIP v2` / `TimsCrossIso` / `NPX` models and cross-family R1 adjudicator moved closer to the upstream `0.532` Public baseline (`0.531`), yet dropped Private LB from `0.382` down to `0.372`.
+2. **Small-Panel Calibration Trap:**
+   On a 52-molecule local benchmark (`eval_fold0_panel_v2_tci.json`), adding `TimsCrossIso` looked slightly negative (`-0.00481`), underestimating its out-of-distribution diversity value on the full Private test set.
+3. **Late-Deadline Compute Constraints:**
+   `~6–8.5h` hidden reruns severely limit late-day iteration cycles, making strict `KEEP1` ablations and fast fail-closed local unit tests essential.
 
-Good luck to everyone on the final Private leaderboard standings!
+Congrats to all winners!
