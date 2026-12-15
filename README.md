@@ -14,6 +14,7 @@ Our final 24-model **`e006` Gold Final** ensemble improved monotonically from **
 - **Public Visual Showcase Notebook (Kaggle):** https://www.kaggle.com/code/kadirov0/casmi26-e006-solution-showcase
 - **Full GPU Inference Notebook (`e006`, `0.530` Public / `0.382` Private):** https://www.kaggle.com/code/kadirov0/casmi26-e006-gold-final
 - **RTX 5090 Model Weights Dataset (`CC0-1.0`):** https://www.kaggle.com/datasets/kadirov0/casmi26-mslab-5090-models
+- **Complete Competition Archive & Audit Record:** [`docs/FINAL_ARCHIVE.md`](docs/FINAL_ARCHIVE.md)
 
 ---
 
@@ -75,8 +76,10 @@ experiments/
   e004_gold_meta_cv.py     Zero-leakage 5-fold Group-CV for LightGBM/CatBoost meta-ranker & consensus
 tests/                     15 unit tests covering metric identity, chem, math, Rank-1 shield, and meta-CV
 docs/
-  assets/                  Generated visual figures embedded in README, writeup, and showcase
-  kaggle_writeup.md        Concise competition writeup (What Worked / What Didn't Work)
+  assets/                  Publication figures & editorial cover (`*.png`)
+  kaggle_writeup.md        Competition writeup (What Worked / What Didn't Work)
+  dataset_card.md          Published Kaggle Data Card & model file inventory
+  FINAL_ARCHIVE.md         Complete competition archive, submissions, & CV audit record
 ```
 
 ---

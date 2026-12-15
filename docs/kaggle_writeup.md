@@ -2,8 +2,10 @@
 
 Thanks to the Enveda & Kaggle teams and everyone who shared CC0-1.0 baselines and weights (`cosmorin`, `jnliang`, `hukumjailer`, `raykkretzschmar`, `saiprakashnayak`, `zjzdgrzh`). Our goal was to build a clean, leakage-free modular ensemble (`mslab`) combining domain-adapted `timsTOF` models, 4 combinatorial DAG/RRKM physics scorers, and Bemis-Murcko posterior consensus — and our final two submissions produced an interesting **Public vs Private LB inversion** worth sharing.
 
+- **Published Kaggle Solution Writeup:** https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/e006-4dag-rrkm-5090-timstof-murcko-0382
 - **Visual Solution Walkthrough Notebook (Kaggle, Public):** https://www.kaggle.com/code/kadirov0/casmi26-e006-solution-showcase
 - **Full 24-Model GPU Inference Notebook (`e006`, best Private `0.382`):** https://www.kaggle.com/code/kadirov0/casmi26-e006-gold-final
+- **RTX 5090 timsTOF Model Weights Dataset (`CC0-1.0`):** https://www.kaggle.com/datasets/kadirov0/casmi26-mslab-5090-models
 - **GitHub Repository (`mslab`, 5090 training scripts, builders & 15 unit tests):** https://github.com/TriTetra/enveda-casmi26
 
 ---
