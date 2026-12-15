@@ -3,15 +3,17 @@
 [![Tests](https://img.shields.io/badge/pytest-15%20passed-brightgreen)](#quick-commands)
 [![Metric](https://img.shields.io/badge/metric-MRR%4025%20(InChIKey14)-blue)](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra)
 [![Kaggle Showcase](https://img.shields.io/badge/Kaggle-Public%20Showcase-20BEFF)](https://www.kaggle.com/code/kadirov0/casmi26-e006-solution-showcase)
+[![Kaggle Writeup](https://img.shields.io/badge/Kaggle-Solution%20Writeup-20BEFF)](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/e006-4dag-rrkm-5090-timstof-murcko-0382)
 [![License](https://img.shields.io/badge/compliance-Zero%20NIST%20%7C%20CC0--1.0-informational)](#acknowledgements--open-assets)
 
 Offline GPU ranking & ensembling framework for the [Enveda CASMI 2026 Molecule ID from Mass Spectra](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra) competition (`7,425` teams, `MRR@25` over skeleton-canonical `InChIKey14`, zero NIST data, CC0-1.0 / open assets only).
 
 Our final 24-model **`e006` Gold Final** ensemble improved monotonically from **`0.363` -> `0.382` Private LB (`+0.019` over `e001` baseline, `+0.010` over `e008`)**, matching the **Top-5% Silver medal cutoff (`#371 / 7,425 = 0.382`)**.
 
+- **Published Kaggle Solution Writeup:** https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/e006-4dag-rrkm-5090-timstof-murcko-0382 ([Markdown copy](docs/kaggle_writeup.md))
 - **Public Visual Showcase Notebook (Kaggle):** https://www.kaggle.com/code/kadirov0/casmi26-e006-solution-showcase
 - **Full GPU Inference Notebook (`e006`, `0.530` Public / `0.382` Private):** https://www.kaggle.com/code/kadirov0/casmi26-e006-gold-final
-- **Ready-to-Post Kaggle Writeup:** [`docs/kaggle_writeup.md`](docs/kaggle_writeup.md)
+- **RTX 5090 Model Weights Dataset (`CC0-1.0`):** https://www.kaggle.com/datasets/kadirov0/casmi26-mslab-5090-models
 
 ---
 
