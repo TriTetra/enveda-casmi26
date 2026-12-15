@@ -2,12 +2,15 @@
 
 Thanks to the Enveda & Kaggle teams and everyone who shared CC0-1.0 baselines and weights (`cosmorin`, `jnliang`, `hukumjailer`, `raykkretzschmar`, `saiprakashnayak`, `zjzdgrzh`). Our goal was to build a clean, leakage-free modular ensemble (`mslab`) combining domain-adapted `timsTOF` models, 4 combinatorial DAG/RRKM physics scorers, and Bemis-Murcko posterior consensus — and our final two submissions produced an interesting **Public vs Private LB inversion** worth sharing.
 
+- **Visual Solution Walkthrough Notebook (Kaggle, Public):** https://www.kaggle.com/code/kadirov0/casmi26-e006-solution-showcase
+- **Full 24-Model GPU Inference Notebook (`e006`, best Private `0.382`):** https://www.kaggle.com/code/kadirov0/casmi26-e006-gold-final
 - **GitHub Repository (`mslab`, 5090 training scripts, builders & 15 unit tests):** https://github.com/TriTetra/enveda-casmi26
-- **Kaggle Notebook (`e006`, best Private `0.382`):** https://www.kaggle.com/code/kadirov0/casmi26-e006-gold-final
 
 ---
 
-## Ablation Table (Public -> Private LB)
+## Ablation Table & Visual Progression (`0.363 -> 0.382` Private)
+
+![LB Progression and Public vs Private Inversion](https://raw.githubusercontent.com/TriTetra/enveda-casmi26/main/docs/assets/lb_progression_public_vs_private.png)
 
 | Variant | Key Changes | Public | Private |
 | :--- | :--- | :---: | :---: |
@@ -20,7 +23,15 @@ Thanks to the Enveda & Kaggle teams and everyone who shared CC0-1.0 baselines an
 
 ---
 
+## Architecture & Polarity-Aware Weighting (`e006`)
+
+![e006 24-Model Pipeline Architecture and Polarity-Aware Family Weights](https://raw.githubusercontent.com/TriTetra/enveda-casmi26/main/docs/assets/ensemble_architecture_and_weights.png)
+
+---
+
 ## What Worked
+
+![RTX 5090 Fold-1 Gains and Private LB Incremental Waterfall](https://raw.githubusercontent.com/TriTetra/enveda-casmi26/main/docs/assets/rtx5090_cv_and_ablation.png)
 
 1. **Full 24-Model Orthogonal Stack (`e006`: `0.382` Private, `+0.019` vs Baseline):**
    Combining all four orthogonal DAG/RRKM forward-physics models (`V14 Direct 56-ch DAG`, `V18 Markov 56-ch RRKM56`, `V12` `v12c+v12b`, `NeuralRRKM V1`) lifted Private LB from `0.375 -> 0.376` (`e005`) -> **`0.382`** (`e006`).
